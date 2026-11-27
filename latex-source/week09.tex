@@ -1,0 +1,111 @@
+% ============================================================
+% Week 9 : K-Means Clustering
+% ============================================================
+\startweek{9}{K-Means Clustering}
+
+\labsec{Aim}
+To implement K-Means clustering using scikit-learn and to choose the
+number of clusters by the elbow method.
+
+\labsec{Theory}
+\begin{itemize}
+  \item \textbf{Clustering} is unsupervised learning: examples are
+        grouped by similarity \emph{without} using any labels.
+  \item K-Means divides the data into $K$ clusters. Each cluster is
+        represented by its \emph{centroid}, the mean of its examples.
+\end{itemize}
+
+\topic{K-Means algorithm}
+\begin{enumerate}
+  \item Choose $K$ and pick $K$ initial centroids at random.
+  \item Assign each example to the nearest centroid (Euclidean distance).
+  \item Recompute each centroid as the mean of the examples assigned to it.
+  \item Repeat steps 2 and 3 until the assignments no longer change.
+\end{enumerate}
+\begin{itemize}
+  \item K-Means minimises the \textbf{inertia}, or within-cluster sum of
+        squares (WCSS):
+        \[
+          \text{Inertia} = \sum_{k=1}^{K}\;\sum_{\mathbf{x} \in C_k}
+          \lVert \mathbf{x} - \boldsymbol{\mu}_k \rVert^2
+        \]
+        where $C_k$ is cluster $k$, $\boldsymbol{\mu}_k$ its centroid and
+        $\lVert \mathbf{x} - \boldsymbol{\mu}_k \rVert$ the distance of
+        example $\mathbf{x}$ from it.
+  \item The result depends on the initial centroids; \texttt{n\_init=10}
+        runs the algorithm 10 times and keeps the run with the lowest
+        inertia.
+\end{itemize}
+
+\topic{Choosing $K$}
+\begin{itemize}
+  \item \textbf{Elbow method:} plot the inertia for $K = 1, 2, 3, \dots$.
+        Inertia always decreases as $K$ increases; choose the $K$ at the
+        ``elbow'', where the decrease becomes small.
+  \item \textbf{Silhouette score} ($-1$ to $1$) is another measure: it
+        is high when examples are close to their own cluster and far
+        from the others.
+\end{itemize}
+
+\topic{Notes}
+\begin{itemize}
+  \item K-Means uses distances, so features in different units must be
+        scaled first. The Iris features are all in cm, so they are not
+        scaled here.
+  \item Cluster numbers are only names: cluster 1 need not be class 1.
+\end{itemize}
+
+\topic{Data set: Iris}
+\begin{itemize}
+  \item Built into scikit-learn (also on UCI): 150 flowers, 50 of each
+        species -- setosa, versicolor, virginica.
+  \item Only the 4 measurements (cm) are used for clustering. The species
+        are used only afterwards, to check the clusters.
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{load\_iris(as\_frame=True)} & Loads the Iris data set as a table\\
+\texttt{KMeans(n\_clusters, n\_init, random\_state)} & Creates a K-Means model with \texttt{n\_clusters} = $K$\\
+\texttt{km.fit(X)}, \texttt{km.fit\_predict(X)} & Run K-Means; \texttt{fit\_predict} also returns the cluster of each example\\
+\texttt{km.inertia\_}, \texttt{km.cluster\_centers\_} & Inertia of the result; the centroids\\
+\texttt{pd.crosstab(a, b)} & Table counting how often each pair of values occurs\\
+\texttt{data.target\_names[data.target]} & Species name of each flower\\
+\texttt{plt.subplots(1, 2)} & A figure with two plots side by side\\
+\texttt{ax.scatter(x, y, c=labels)} & Points coloured by cluster (\texttt{marker="X"} for centroids)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w09_kmeans.py}{w09\_kmeans.py}
+
+\labsec{Output}
+\pyout{w09_kmeans_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.85\linewidth]{code/w09_kmeans.png}
+\end{center}
+
+\labsec{Result}
+The elbow of the inertia curve is at $K = 3$. Without using the labels,
+K-Means placed all 50 setosa flowers in one cluster, 48 of 50 versicolor
+in another and 36 of 50 virginica in the third: 134 of 150 flowers
+(89.3\%) were grouped with their own species.
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item What is clustering? How does it differ from classification?
+  \item Write the steps of the K-Means algorithm.
+  \item What is a centroid?
+  \item What is inertia (WCSS)?
+  \item How is $K$ chosen by the elbow method?
+  \item Why must features be scaled before K-Means?
+\end{enumerate}

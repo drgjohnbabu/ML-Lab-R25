@@ -1,0 +1,107 @@
+% ============================================================
+% Week 6 : K-Nearest Neighbours (KNN)
+% ============================================================
+\startweek{6}{K-Nearest Neighbours (KNN)}
+
+\labsec{Aim}
+To implement the K-nearest neighbours classifier using scikit-learn,
+to study the effect of feature scaling, and to choose the number of
+neighbours $k$ by cross-validation.
+
+\labsec{Theory}
+\begin{itemize}
+  \item KNN classifies a new example by the majority class of its $k$
+        nearest examples in the training data.
+  \item KNN is a \emph{lazy learner}: training only stores the data;
+        the distances are computed at prediction time.
+  \item The nearness of two examples $\mathbf{x}$ and $\mathbf{z}$ is
+        measured by the \emph{Euclidean distance}:
+        \[
+          \text{dist}(\mathbf{x}, \mathbf{z})
+          = \sqrt{\sum_{j=1}^{d}(x_j - z_j)^2}
+        \]
+        where $x_j$ and $z_j$ are the values of feature $j$ and $d$ is
+        the number of features.
+  \item $k$ is a hyperparameter. A very small $k$ follows noise in the
+        data (overfitting); a very large $k$ ignores local patterns
+        (underfitting). An odd $k$ avoids ties between two classes.
+\end{itemize}
+
+\topic{Feature scaling}
+\begin{itemize}
+  \item The distance is dominated by features with large values; e.g.\
+        proline (278--1680) outweighs hue (0.48--1.71).
+  \item \textbf{Standardisation} rescales each feature to mean 0 and
+        standard deviation 1:
+        $\displaystyle z = \frac{x - \mu}{\sigma}$, where $\mu$ and
+        $\sigma$ are the mean and standard deviation of the feature.
+  \item $\mu$ and $\sigma$ are learnt from the training data only; the
+        same values are used to scale the testing data.
+\end{itemize}
+
+\topic{Choosing $k$ by cross-validation}
+\begin{itemize}
+  \item \textbf{5-fold cross-validation:} the training data is divided
+        into 5 equal parts; the model is trained on 4 parts and tested
+        on the remaining part; this is repeated 5 times and the average
+        accuracy is used.
+  \item The value of $k$ with the highest cross-validation accuracy is
+        chosen. The testing data is used only once, for the final model.
+\end{itemize}
+
+\topic{Data set: Wine}
+\begin{itemize}
+  \item Built into scikit-learn; also available from the UCI repository.
+  \item 178 wines from three cultivars (grape varieties) of Italy:
+        class 0 (59), class 1 (71), class 2 (48).
+  \item 13 chemical measurements: alcohol, malic acid, flavanoids,
+        colour intensity, hue, proline, \dots
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{load\_wine(as\_frame=True)} & Loads the Wine data set as a table\\
+\texttt{train\_test\_split(..., stratify=y)} & Splits the data, keeping the class proportions equal\\
+\texttt{KNeighborsClassifier()} & Creates a KNN classifier; \texttt{n\_neighbors} sets $k$\\
+\texttt{knn.fit(X, y)} & Stores the training data\\
+\texttt{knn.score(X, y)} & Accuracy on \texttt{X}, \texttt{y}\\
+\texttt{StandardScaler()} & Creates a standardisation scaler\\
+\texttt{scaler.fit\_transform(X\_train)} & Learns $\mu$, $\sigma$ from the training data and scales it\\
+\texttt{scaler.transform(X\_test)} & Scales the testing data with the same $\mu$, $\sigma$\\
+\texttt{cross\_val\_score(model, X, y, cv=5)} & Accuracy in each of the 5 folds; \texttt{.mean()} gives the average\\
+\texttt{plt.plot(x, y, marker="o")} & Line plot with a marker at each point\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w06_knn.py}{w06\_knn.py}
+
+\labsec{Output}
+\pyout{w06_knn_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{code/w06_k_accuracy.png}
+\end{center}
+
+\labsec{Result}
+With $k = 5$, the test accuracy rose from 0.806 without scaling to 0.972
+with scaling. Five-fold cross-validation chose $k = 11$; the final model
+classified all 36 testing wines correctly (accuracy 1.0).
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item What is the KNN algorithm?
+  \item Why is KNN called a lazy learner?
+  \item Write the formula for the Euclidean distance.
+  \item What is the effect of a very small and a very large value of $k$?
+  \item Why is feature scaling necessary for KNN?
+  \item What is standardisation?
+\end{enumerate}

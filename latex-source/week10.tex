@@ -1,0 +1,116 @@
+% ============================================================
+% Week 10 : Performance Analysis of Classification Algorithms
+% ============================================================
+\startweek{10}{Performance Analysis of Classifiers}
+
+\labsec{Aim}
+To compare the performance of five classification algorithms on the
+breast cancer data set using accuracy, precision, recall and F1-score.
+
+\labsec{Theory}
+\begin{itemize}
+  \item \textbf{Performance analysis:} several classifiers are trained
+        on the same data and compared with the same evaluation measures,
+        to choose the best one for the problem.
+  \item For a fair comparison, every classifier uses the same training
+        and testing sets and the same preprocessing (scaling).
+\end{itemize}
+
+\topic{Classifiers compared}
+\begin{center}
+\small
+\begin{tabular}{@{}l L{11cm}@{}}
+\toprule
+\textbf{Classifier} & \textbf{Principle}\\
+\midrule
+Logistic Regression & Sigmoid of a linear combination of features gives the class probability\\
+Decision Tree & A sequence of questions on the features leads to the class\\
+K-Nearest Neighbours & Majority class of the $k$ nearest training examples ($k = 5$)\\
+Support Vector Machine & Maximum-margin boundary (Gaussian RBF kernel by default)\\
+Na\"ive Bayes & Bayes' theorem, assuming independent features\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Evaluation measures}
+\begin{itemize}
+  \item TP, TN: true positives, true negatives; FP, FN: false positives,
+        false negatives (from the confusion matrix).
+  \item \textbf{Accuracy} $= \dfrac{TP+TN}{TP+TN+FP+FN}$: fraction of
+        correct predictions.
+  \item \textbf{Precision} $= \dfrac{TP}{TP+FP}$: of the predicted
+        positives, the fraction that are actually positive.
+  \item \textbf{Recall} $= \dfrac{TP}{TP+FN}$: of the actual positives,
+        the fraction detected.
+  \item \textbf{F1-score} $= \dfrac{2 \times \text{Precision} \times
+        \text{Recall}}{\text{Precision} + \text{Recall}}$: the harmonic
+        mean of precision and recall; high only when both are high.
+  \item Accuracy can mislead when one class is much larger than the
+        other. Recall matters when missing a positive is costly
+        (disease); precision matters when false alarms are costly (spam).
+\end{itemize}
+
+\topic{Data set: Breast Cancer Wisconsin (Diagnostic)}
+\begin{itemize}
+  \item Built into scikit-learn (also on UCI): 569 tumours, 212
+        malignant and 357 benign; 30 features from images of cell nuclei.
+  \item The program uses 1 = malignant (positive class).
+\end{itemize}
+
+\topic{Mini project}
+\begin{itemize}
+  \item Repeat the analysis on a classification data set of your own
+        choice from Kaggle, the UCI repository or Open Government Data
+        India. Report the results table and the best classifier, with
+        reasons.
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{load\_breast\_cancer()} & Loads the breast cancer data set (\texttt{as\_frame=True}: as a table)\\
+\texttt{train\_test\_split(..., stratify=y)} & Splits the data, keeping the class proportions equal\\
+\texttt{StandardScaler()} & Scales each feature to mean 0 and standard deviation 1\\
+\texttt{fit\_transform()}, \texttt{transform()} & Learn the scaling from training data and apply it; apply it to testing data\\
+\texttt{LogisticRegression()}, \texttt{DecisionTreeClassifier()}, \texttt{KNeighborsClassifier()}, \texttt{SVC()}, \texttt{GaussianNB()} & Create the five classifiers\\
+\texttt{models.items()} & Each (name, model) pair of the dictionary, one by one\\
+\texttt{fit()}, \texttt{predict()} & Train a classifier; predict the classes\\
+\texttt{accuracy\_score()}, \texttt{precision\_score()}, \texttt{recall\_score()}, \texttt{f1\_score()} & The four evaluation measures\\
+\texttt{pd.DataFrame(rows, columns)} & Results table\\
+\texttt{table.plot(x, kind="bar")} & Bar chart of the results\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w10_comparison.py}{w10\_comparison.py}
+
+\labsec{Output}
+\pyout{w10_comparison_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.64\linewidth]{code/w10_comparison.png}
+\end{center}
+
+\labsec{Result}
+The SVM performed best: accuracy 0.974, precision 1.000, recall 0.929
+and F1-score 0.963. Logistic regression was second (F1 0.951). Na\"ive
+Bayes had the lowest recall (0.857), missing 6 of the 42 malignant test
+tumours. (The bar chart's score axis starts at 0.8.)
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item What is performance analysis of classifiers?
+  \item Define accuracy, precision, recall and F1-score.
+  \item Why can accuracy be misleading?
+  \item When is recall more important than precision? Give an example.
+  \item Why must all classifiers use the same training and testing data?
+  \item Why is feature scaling needed for KNN and SVM but not for a
+        decision tree?
+\end{enumerate}

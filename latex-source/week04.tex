@@ -1,0 +1,122 @@
+% ============================================================
+% Week 4 : Logistic Regression
+% ============================================================
+\startweek{4}{Logistic Regression}
+
+\labsec{Aim}
+To implement logistic regression using scikit-learn to classify breast
+tumours as malignant or benign, and to evaluate it with the confusion
+matrix, accuracy, precision and recall.
+
+\labsec{Theory}
+\begin{itemize}
+  \item Logistic regression is a classification algorithm.
+  \item It predicts the probability $p$ that an example belongs to the
+        positive class (class 1).
+  \item It computes a linear score of the features and passes it
+        through the \emph{sigmoid function}:
+        \[
+          z = b_0 + b_1x_1 + \cdots + b_dx_d,
+          \qquad
+          p = \sigma(z) = \frac{1}{1+e^{-z}}
+        \]
+        where $b_0, \dots, b_d$ are the coefficients, $x_1, \dots, x_d$
+        the features and $e \approx 2.718$.
+  \item The sigmoid output always lies between 0 and 1.
+  \item \textbf{Decision rule:} predict class 1 if $p \ge 0.5$, otherwise
+        class 0. The value 0.5 is the \emph{threshold}.
+  \item \textbf{Training:} the coefficients are chosen to minimise the
+        \emph{log loss}
+        $-\frac{1}{n}\sum_{i=1}^{n}\big[y_i\log p_i + (1-y_i)\log(1-p_i)\big]$,
+        which is small when $p_i$ is high for actual class 1 and low for
+        actual class 0.
+\end{itemize}
+
+\topic{Evaluation measures}
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\small
+\begin{tabular}{@{}l|cc@{}}
+ & \textbf{Pred.\ 0} & \textbf{Pred.\ 1}\\
+\hline
+\textbf{Actual 0} & TN & FP\\
+\textbf{Actual 1} & FN & TP\\
+\end{tabular}
+\end{minipage}%
+\begin{minipage}[t]{0.64\linewidth}
+\vspace{0pt}
+\begin{itemize}[topsep=0pt]
+  \item \emph{Confusion matrix:} counts of correct and wrong predictions.
+  \item TP, TN: true positives, true negatives.
+  \item FP, FN: false positives, false negatives.
+\end{itemize}
+\end{minipage}
+
+\begin{itemize}
+  \item \textbf{Accuracy} $= \dfrac{TP+TN}{TP+TN+FP+FN}$: fraction of all
+        predictions that are correct.
+  \item \textbf{Precision} $= \dfrac{TP}{TP+FP}$: of the examples
+        predicted positive, the fraction actually positive.
+  \item \textbf{Recall} $= \dfrac{TP}{TP+FN}$: of the actual positives,
+        the fraction detected.
+  \item In medical diagnosis recall is important: a false negative is a
+        missed disease.
+\end{itemize}
+
+\topic{Data set: Breast Cancer Wisconsin (Diagnostic)}
+\begin{itemize}
+  \item Built into scikit-learn; also available from the UCI repository.
+  \item 569 tumours: 212 malignant, 357 benign.
+  \item 30 features computed from images of cell nuclei (radius,
+        texture, area, smoothness, \dots).
+  \item The data set codes malignant as 0; the program converts it to
+        1 = malignant (positive class).
+  \item \texttt{stratify=y} keeps the same proportion of malignant
+        tumours in the training and testing sets.
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{load\_breast\_cancer()} & Loads the breast cancer data set (\texttt{as\_frame=True}: as a table)\\
+\texttt{train\_test\_split(..., stratify=y)} & Split that keeps the class proportions equal in both sets\\
+\texttt{LogisticRegression(max\_iter)} & Creates a logistic regression model; \texttt{max\_iter} limits the training steps\\
+\texttt{model.predict\_proba(X)} & Probability of each class; column \texttt{[:, 1]} is $P(\text{class } 1)$\\
+\texttt{accuracy\_score(), precision\_score(), recall\_score()} & Accuracy, precision and recall from \texttt{y\_test} and \texttt{y\_pred}\\
+\texttt{ConfusionMatrixDisplay} & Its \texttt{from\_predictions(y\_test, y\_pred)} draws the confusion matrix\\
+\texttt{model.fit(X, y), model.predict(X)} & Train the model; predict the class (0 or 1)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w04_logistic_regression.py}{w04\_logistic\_regression.py}
+
+\labsec{Output}
+\pyout{w04_logistic_regression_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{code/w04_confusion.png}
+\end{center}
+
+\labsec{Result}
+Logistic regression classified the test tumours with accuracy 0.939,
+precision 0.973 and recall 0.857. The confusion matrix shows 71 true
+negatives, 1 false positive, 6 false negatives and 36 true positives.
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item What is logistic regression? Why is it used for classification?
+  \item What is the sigmoid function? What is its range?
+  \item What is the decision threshold in logistic regression?
+  \item What is a confusion matrix?
+  \item Define accuracy, precision and recall.
+  \item Why is recall important in medical diagnosis?
+\end{enumerate}

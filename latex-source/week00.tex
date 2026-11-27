@@ -1,0 +1,200 @@
+% ============================================================
+% Week 0 : The Machine Learning Workflow
+% ============================================================
+\startweek{0}{The Machine Learning Workflow}
+
+\labsec{Aim}
+To understand the steps followed in every machine learning
+experiment, from importing the libraries to displaying the results,
+using the Iris data set to predict the width of a flower's petal from
+its length.
+
+\labsec{Theory}
+Every experiment in this laboratory follows the same eight steps. Only
+the data set and the model change from week to week.
+
+\step{0}{Set up Python}
+\begin{itemize}
+  \item Download and install Python~3 from
+        \url{https://www.python.org/downloads}.
+  \item On Windows, tick \emph{Add python.exe to PATH} during installation.
+  \item Install the libraries from the Command Prompt:\\
+        \texttt{pip install numpy pandas matplotlib scikit-learn}
+  \item Alternative: Google Colab runs in the browser with all these
+        libraries installed: \url{https://colab.research.google.com}
+  \item Every program is attached to this PDF (\emph{Attachments} panel).
+\end{itemize}
+
+\step{1}{Import the libraries}
+\begin{itemize}
+  \item A \emph{library} is a collection of ready-made programs. It must
+        be imported before use, e.g.\ \texttt{import pandas as pd}
+        (\texttt{as} gives a short name).
+  \item \textbf{NumPy}: arrays; \textbf{Pandas}: tables;
+        \textbf{Matplotlib}: plots.
+  \item \textbf{scikit-learn} (\texttt{sklearn}): free, open-source
+        library of data sets, data-splitting tools, learning algorithms
+        and evaluation measures. It is the main library of this laboratory.
+\end{itemize}
+
+\step{2}{Load the data set}
+\begin{itemize}
+  \item Data is a table: each \emph{row} is one example; each
+        \emph{column} is a \emph{feature} ($X$) or the \emph{target}
+        ($y$), the value to be predicted.
+  \item \textbf{Iris data set}: four measurements (in cm) and the species
+        of 150 flowers. Here petal length is the feature and petal width
+        the target.
+  \item A downloaded CSV file is loaded with \texttt{pd.read\_csv("file.csv")}.
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Source of data sets} & \textbf{Where}\\
+\midrule
+scikit-learn built-in data sets & \texttt{from sklearn.datasets import load\_iris}\\
+Kaggle & \url{https://www.kaggle.com/datasets}\\
+UCI Machine Learning Repository & \url{https://archive.ics.uci.edu}\\
+Open Government Data (India) & \url{https://www.data.gov.in}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{3}{Split into training and testing data}
+\begin{itemize}
+  \item \emph{Why:} a model must be judged on data it has never seen, as
+        students are examined on questions not practised in class.
+  \item \emph{What:} usually 80\% of the rows for training, 20\% kept
+        for testing.
+  \item \texttt{random\_state} fixes the random shuffle, so the result
+        is the same every time.
+\end{itemize}
+\begin{snippet}
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+\end{snippet}
+
+\step{4}{Choose a model}
+\begin{itemize}
+  \item The type of target decides the type of model:
+        a number $\rightarrow$ \emph{regression} (marks, house price);
+        a category $\rightarrow$ \emph{classification} (pass/fail);
+        no target $\rightarrow$ \emph{clustering} (grouping customers).
+  \item Petal width is a number, so a regression model
+        (\texttt{LinearRegression}) is chosen. It fits the best straight
+        line through the data.
+\end{itemize}
+
+\step{5}{Train the model}
+\begin{itemize}
+  \item \texttt{model.fit(X\_train, y\_train)}: the model learns its
+        \emph{parameters} from the training data --- here the slope and
+        intercept of the line.
+\end{itemize}
+
+\step{6}{Test the model}
+\begin{itemize}
+  \item \texttt{model.predict(X\_test)}: the model predicts the target
+        for the testing data, which it did not see during training.
+\end{itemize}
+
+\step{7}{Evaluate the model}
+\begin{itemize}
+  \item The predictions are compared with the true values.
+  \item Regression: \emph{mean absolute error}, the average size of the
+        errors. Classification: \emph{accuracy}, the fraction of correct
+        answers.
+  \item Three different things are called ``parameters'':
+        \begin{itemize}
+          \item \emph{Model parameters}: learnt during \texttt{fit}
+                (slope, intercept).
+          \item \emph{Hyperparameters}: chosen by us before training
+                (tree depth, $k$ in KNN).
+          \item \emph{Evaluation measures}: tell how good the model is
+                (error, accuracy).
+        \end{itemize}
+\end{itemize}
+
+\step{8}{Display the results}
+\begin{itemize}
+  \item Print the learnt parameters and the error; plot the testing data
+        with the learnt line.
+  \item Plots are drawn with \textbf{Matplotlib}
+        (\texttt{import matplotlib.pyplot as plt}). Every plot follows
+        the same pattern: draw, label, show.
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Plot type} & \textbf{Function} & \textbf{Shows}\\
+\midrule
+Line & \texttt{plt.plot(x, y)} & How a value changes; a fitted line\\
+Scatter & \texttt{plt.scatter(x, y, c=labels)} & Two features; points coloured by class\\
+Histogram & \texttt{plt.hist(x, bins=20)} & How one feature's values are spread\\
+Bar & \texttt{plt.bar(names, values)} & Comparison of categories or models\\
+Reference line & \texttt{plt.axvline(x)} & Vertical line at a value (\texttt{axhline}: horizontal)\\
+Several plots & \texttt{fig, ax = plt.subplots(1, 2)} & Plots side by side on \texttt{ax[0]}, \texttt{ax[1]}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{snippet}
+plt.scatter(x, y, label="data")         # 1. draw
+plt.xlabel("Feature")                   # 2. label: x-axis, y-axis,
+plt.ylabel("Target")                    #    title and legend
+plt.title("Title")
+plt.legend()
+plt.show()                              # 3. display
+\end{snippet}
+\begin{itemize}
+  \item Options: \texttt{color}, \texttt{marker} (symbol), \texttt{s}
+        (size), \texttt{alpha} (transparency), \texttt{label} (legend
+        name), \texttt{figsize}; \texttt{plt.grid(True)} adds grid lines.
+\end{itemize}
+
+% ============================================================
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{load\_iris(as\_frame=True)} & Loads the Iris data set as a Pandas table\\
+\texttt{train\_test\_split(X, y, test\_size, random\_state)} & Splits the rows into training and testing sets\\
+\texttt{LinearRegression()} & Creates a linear regression model\\
+\texttt{model.fit(X, y)} & Trains the model: learns its parameters from X and y\\
+\texttt{model.predict(X)} & Predicts the target for the rows of X\\
+\texttt{model.coef\_, model.intercept\_} & The learnt slope(s) and intercept\\
+\texttt{mean\_absolute\_error(y, y\_pred)} & Average size of the prediction errors\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w00_workflow.py}{w00\_workflow.py}
+
+\labsec{Output}
+\pyout{w00_workflow_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.52\linewidth]{code/w00_workflow.png}
+\end{center}
+
+\labsec{Result}
+The machine learning workflow was carried out on the Iris data set. The
+model learnt slope 0.413 and intercept $-0.357$; its mean absolute error
+on the 30 testing flowers is 0.168~cm.
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item What are the steps of the machine learning workflow?
+  \item What is a feature? What is a target?
+  \item Why is the data split into training and testing sets?
+  \item What is the difference between training and testing a model?
+  \item What is the difference between regression, classification and clustering?
+  \item What is the difference between model parameters and hyperparameters?
+\end{enumerate}

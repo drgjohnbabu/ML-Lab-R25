@@ -1,0 +1,110 @@
+% ============================================================
+% Cover page -- Machine Learning Laboratory Manual (R25)
+% Drawn with TikZ (tcolorbox already loads it); needs 2 compilations
+% ============================================================
+\definecolor{cvNavy}{HTML}{14365D}
+\definecolor{cvBlue}{HTML}{1F6FB2}
+\definecolor{cvTeal}{HTML}{12A39A}
+\definecolor{cvOrange}{HTML}{F28C28}
+\definecolor{cvRose}{HTML}{D6456A}
+\definecolor{cvSoft}{HTML}{EEF4FA}
+
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % ---- page background ----
+  \fill[cvSoft] (current page.south west) rectangle (current page.north east);
+
+  % ---- white header with the college logo ----
+  \fill[white] ([yshift=-4.6cm]current page.north west)
+    rectangle (current page.north east);
+  \node at ([yshift=-2.3cm]current page.north)
+    {\includegraphics[width=15cm]{assets/anurag_logo.jpg}};
+
+  % ---- gradient band with the department name ----
+  \shade[left color=cvNavy, right color=cvTeal]
+    ([yshift=-5.9cm]current page.north west)
+    rectangle ([yshift=-4.6cm]current page.north east);
+  \fill[cvOrange] ([yshift=-5.9cm]current page.north west)
+    rectangle ([yshift=-6.12cm]current page.north east);
+  \node[white, font=\large\bfseries]
+    at ([yshift=-5.25cm]current page.north)
+    {Department of Computer Science and Engineering (AI \& ML)};
+
+  % ---- title ----
+  \node[cvNavy, font=\bfseries\fontsize{40}{46}\selectfont]
+    at ([yshift=-8.0cm]current page.north) {MACHINE LEARNING};
+  \node[cvBlue, font=\bfseries\fontsize{26}{30}\selectfont]
+    at ([yshift=-9.6cm]current page.north) {LABORATORY MANUAL};
+  \fill[cvOrange] ([xshift=-3cm,yshift=-10.5cm]current page.north)
+    rectangle ([xshift=3cm,yshift=-10.62cm]current page.north);
+
+  % ---- central graphic: neural network (left) + clustered data (right) ----
+  \begin{scope}[shift={([yshift=-14.9cm]current page.north)}]
+    % network layers: 3 inputs, 4 hidden, 2 outputs
+    \foreach \i in {1,...,3} \coordinate (a\i) at (-6.4, 1.6-\i*0.8+0.0);
+    \foreach \j in {1,...,4} \coordinate (b\j) at (-4.6, 2.0-\j*0.8);
+    \foreach \k in {1,2}     \coordinate (c\k) at (-2.8, 1.2-\k*0.8);
+    \foreach \i in {1,...,3}{\foreach \j in {1,...,4}
+      {\draw[cvBlue!45, line width=0.7pt] (a\i) -- (b\j);}}
+    \foreach \j in {1,...,4}{\foreach \k in {1,2}
+      {\draw[cvTeal!55, line width=0.7pt] (b\j) -- (c\k);}}
+    \foreach \i in {1,...,3} \fill[cvBlue] (a\i) circle (0.2);
+    \foreach \j in {1,...,4} \fill[cvTeal] (b\j) circle (0.2);
+    \foreach \k in {1,2}     \fill[cvOrange] (c\k) circle (0.2);
+
+    % arrow from network to data
+    \draw[-{Stealth[length=3mm]}, cvNavy, line width=1.2pt] (-1.9,0) -- (-0.6,0);
+
+    % three clusters of points with a decision curve
+    \foreach \x/\y in {0.4/1.3,0.8/1.7,0.6/0.9,1.1/1.2,0.2/1.8,1.0/2.0,1.4/1.6}
+      \fill[cvRose] (\x,\y) circle (0.11);
+    \foreach \x/\y in {3.6/1.5,4.1/1.9,3.9/1.1,4.5/1.4,3.4/2.0,4.3/2.3,4.8/1.8}
+      \fill[cvTeal] (\x,\y) circle (0.11);
+    \foreach \x/\y in {1.8/-1.4,2.3/-1.0,2.6/-1.7,2.0/-2.0,2.9/-1.3,1.5/-1.8,2.5/-2.2}
+      \fill[cvOrange] (\x,\y) circle (0.11);
+    % decision boundaries: one curve below the top clusters,
+    % one curve between the two top clusters
+    \draw[cvNavy, dashed, line width=1pt]
+      (-0.2,0.0) .. controls (1.5,0.6) and (3.2,0.6) .. (5.4,-0.1);
+    \draw[cvNavy, dashed, line width=1pt]
+      (2.35,0.48) .. controls (2.1,1.4) and (2.5,2.0) .. (2.25,2.7);
+    % axes
+    \draw[-{Stealth[length=2mm]}, gray] (-0.3,-2.6) -- (5.6,-2.6);
+    \draw[-{Stealth[length=2mm]}, gray] (-0.3,-2.6) -- (-0.3,2.8);
+  \end{scope}
+
+  % ---- course details box ----
+  \node[fill=white, draw=cvBlue, line width=1.2pt, rounded corners=8pt,
+        inner xsep=18pt, inner ysep=12pt, align=center,
+        font=\large]
+    at ([yshift=-20.2cm]current page.north)
+    {\textbf{\color{cvNavy}Course Code:} 2505407 \qquad
+     \textbf{\color{cvNavy}Regulation:} R25\\[6pt]
+     \textbf{\color{cvNavy}II B.Tech -- II Semester}\\[6pt]
+     Python \textbullet{} NumPy \textbullet{} Pandas \textbullet{}
+     Matplotlib \textbullet{} scikit-learn};
+
+  % ---- student details ----
+  \node[align=left, font=\large, cvNavy]
+    at ([yshift=-23.3cm]current page.north)
+    {\begin{tabular}{@{}l@{\hspace{6pt}}l@{}}
+     \textbf{Name}     & \rule{9cm}{0.5pt}\\[14pt]
+     \textbf{Roll No.} & \rule{9cm}{0.5pt}\\[14pt]
+     \textbf{Section}  & \rule{9cm}{0.5pt}
+     \end{tabular}};
+
+  % ---- bottom band: prepared by ----
+  \fill[cvOrange] ([yshift=4.25cm]current page.south west)
+    rectangle ([yshift=4.0cm]current page.south east);
+  \shade[left color=cvTeal, right color=cvNavy]
+    (current page.south west) rectangle ([yshift=4.0cm]current page.south east);
+  \node[white, font=\large, align=center]
+    at ([yshift=2.0cm]current page.south)
+    {Prepared by\\[4pt]
+     {\fontsize{20}{24}\selectfont\bfseries Dr.\ G.\ John Babu}\\[4pt]
+     Associate Professor\\[2pt]
+     Department of CSE (AI \& ML)};
+\end{tikzpicture}
+\null
+\clearpage
+\setcounter{page}{1}

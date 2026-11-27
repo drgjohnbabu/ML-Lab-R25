@@ -1,0 +1,14 @@
+Prior P(class): [0.333 0.333 0.333]
+
+Mean of each feature in each class:
+            sep_len  sep_wid  pet_len  pet_wid
+setosa         4.99     3.41     1.48     0.25
+versicolor     5.93     2.75     4.25     1.32
+virginica      6.61     2.98     5.58     2.04
+
+P(class | flower) for the first 3 test flowers:
+[[1.    0.    0.   ]
+ [0.    0.088 0.912]
+ [0.    1.    0.   ]]
+Predicted: [0 2 1]   Actual: [0 2 1]
+Accuracy: 0.967

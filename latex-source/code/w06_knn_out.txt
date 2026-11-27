@@ -1,0 +1,3 @@
+Without scaling, k = 5 : 0.806
+With scaling,    k = 5 : 0.972
+Best k = 11  test accuracy: 1.0

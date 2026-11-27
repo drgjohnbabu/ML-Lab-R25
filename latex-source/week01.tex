@@ -1,0 +1,108 @@
+% ============================================================
+% Week 1 : Measures of Central Tendency and Dispersion
+% ============================================================
+\startweek{1}{Central Tendency and Dispersion}
+
+\labsec{Aim}
+To write a Python program to compute the measures of central tendency
+(mean, median, mode) and the measures of dispersion (variance, standard
+deviation) of a data set.
+
+\labsec{Theory}
+\begin{itemize}
+  \item Measures of central tendency give a single value that represents
+        the centre of the data: mean, median and mode.
+  \item Measures of dispersion indicate how far the data values are
+        spread around the mean: variance and standard deviation.
+  \item In the formulas, $x_1, x_2, \dots, x_n$ are the data values and
+        $n$ is the number of values.
+\end{itemize}
+
+\topic{Measures of central tendency}
+\begin{itemize}
+  \item \textbf{Mean:} the sum of all values divided by the number of
+        values, $\displaystyle \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$,
+        where $\bar{x}$ is the mean.
+  \item \textbf{Median:} the middle value of the data arranged in
+        increasing order.
+        \begin{itemize}
+          \item $n$ odd: the value at position $\frac{n+1}{2}$.
+          \item $n$ even: the average of the values at positions
+                $\frac{n}{2}$ and $\frac{n}{2}+1$.
+        \end{itemize}
+  \item \textbf{Mode:} the value that occurs most frequently. A data set
+        may have one mode, more than one mode, or no mode.
+\end{itemize}
+
+\topic{Measures of dispersion}
+\begin{itemize}
+  \item \textbf{Variance:} the average of the squared deviations from
+        the mean.
+        \[
+          \sigma^2 = \frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2
+          \quad\text{(population)},
+          \qquad
+          s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2
+          \quad\text{(sample)}
+        \]
+  \item The deviations are squared so that positive and negative
+        deviations do not cancel.
+  \item Population variance $\sigma^2$ is used when the data is the
+        entire group; sample variance $s^2$ when the data is a sample
+        from a larger group.
+  \item The divisor $n-1$ corrects the tendency of a sample to
+        underestimate the variance.
+  \item \textbf{Standard deviation:} the square root of the variance
+        ($\sigma$ or $s$). It has the same unit as the data.
+\end{itemize}
+
+\topic{Notes}
+\begin{itemize}
+  \item An \emph{outlier} (extreme value) changes the mean strongly but
+        the median only slightly.
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{statistics.mean(), median(), mode()} & Mean, median and mode of a list\\
+\texttt{statistics.pvariance(), pstdev()} & Population variance and standard deviation (divide by $n$)\\
+\texttt{statistics.variance(), stdev()} & Sample variance and standard deviation (divide by $n-1$)\\
+\texttt{column.mean(), .median(), .std()} & The same measures for a Pandas column (\texttt{.std()} is the sample value)\\
+\texttt{plt.hist(data, bins)} & Histogram: number of values in each interval (bin)\\
+\texttt{plt.axvline(x)} & Vertical line at position $x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w01_statistics.py}{w01\_statistics.py}
+
+\labsec{Output}
+\pyout{w01_statistics_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{code/w01_hist.png}
+\end{center}
+
+\labsec{Result}
+The mean, median, mode, variance and standard deviation were computed.
+One outlier changed the mean from 5 to 15.56 but the median only from
+4.5 to 5. The Iris petal lengths form two groups; a single centre value
+does not represent either group.
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item Define mean, median and mode.
+  \item Why is the median preferred to the mean when the data has outliers?
+  \item Can a data set have more than one mode? Give an example.
+  \item Define variance and standard deviation.
+  \item What is the difference between population variance and sample variance?
+  \item Why are the deviations squared when computing the variance?
+\end{enumerate}

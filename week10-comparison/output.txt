@@ -1,0 +1,6 @@
+              Model  Accuracy  Precision  Recall    F1
+Logistic Regression     0.965      0.975   0.929 0.951
+      Decision Tree     0.930      0.905   0.905 0.905
+                KNN     0.956      0.974   0.905 0.938
+                SVM     0.974      1.000   0.929 0.963
+        Naive Bayes     0.921      0.923   0.857 0.889

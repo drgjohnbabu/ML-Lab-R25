@@ -1,0 +1,114 @@
+% ============================================================
+% Week 5 : Decision Tree and Parameter Tuning
+% ============================================================
+\startweek{5}{Decision Tree and Parameter Tuning}
+
+\labsec{Aim}
+To implement a decision tree classifier using scikit-learn and to
+improve it by parameter tuning with grid search and cross-validation.
+
+\labsec{Theory}
+\begin{itemize}
+  \item A decision tree classifies an example by asking a sequence of
+        questions about its features, e.g.\ ``worst radius $\le$ 16.8?''.
+  \item \textbf{Root node:} the first question. \textbf{Internal node:}
+        a further question. \textbf{Branch:} an answer (True/False).
+        \textbf{Leaf node:} the final class.
+  \item At each node the tree chooses the feature and the threshold that
+        best separate the classes, i.e.\ give the purest groups.
+\end{itemize}
+
+\topic{Impurity measures}
+\begin{itemize}
+  \item \textbf{Gini index:}
+        $\displaystyle G = 1 - \sum_{k=1}^{c} p_k^2$
+  \item \textbf{Entropy:}
+        $\displaystyle H = -\sum_{k=1}^{c} p_k \log_2 p_k$
+  \item $p_k$ is the fraction of examples of class $k$ in the node and
+        $c$ is the number of classes. $G = 0$ or $H = 0$ means the node
+        is pure (one class only).
+  \item \textbf{Information gain} = impurity of the parent node $-$
+        weighted average impurity of the child nodes. The split with the
+        largest gain is chosen.
+\end{itemize}
+
+\topic{Overfitting and parameter tuning}
+\begin{itemize}
+  \item A tree grown until every leaf is pure learns the training data
+        exactly, including its noise. This is \emph{overfitting}: high
+        training accuracy, lower testing accuracy.
+  \item Hyperparameters limit the growth of the tree:
+        \texttt{criterion} (gini or entropy), \texttt{max\_depth}
+        (maximum number of levels) and \texttt{min\_samples\_split}
+        (minimum examples needed to split a node).
+  \item \textbf{Parameter tuning:} choosing the hyperparameter values
+        that give the best performance.
+  \item \textbf{Grid search} tries every combination of the given values
+        and scores each by \emph{k-fold cross-validation}.
+  \item \textbf{k-fold cross-validation:} the training data is divided
+        into $k$ equal parts (folds); the model is trained on $k-1$ folds
+        and tested on the remaining fold; this is repeated $k$ times and
+        the average score is used.
+  \item In the tree plot, each node shows the question, its Gini index,
+        the number of training samples, the count of each class
+        (\texttt{value}) and the majority class.
+\end{itemize}
+
+\topic{Data set: Breast Cancer Wisconsin (Diagnostic)}
+\begin{itemize}
+  \item Built into scikit-learn; also available from the UCI repository.
+  \item 569 tumours; target: 0 = malignant (212), 1 = benign (357).
+  \item 30 features computed from images of cell nuclei (radius,
+        texture, area, smoothness, \dots).
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{load\_breast\_cancer()} & Loads the breast cancer data set (\texttt{as\_frame=True}: as a table)\\
+\texttt{train\_test\_split(..., stratify=y)} & Splits the data, keeping the class proportions equal\\
+\texttt{DecisionTreeClassifier()} & Creates a decision tree classifier (\texttt{random\_state} fixes the result)\\
+\texttt{tree.get\_depth()} & Number of levels of the tree\\
+\texttt{model.score(X, y)} & Accuracy of the model on \texttt{X}, \texttt{y}\\
+\texttt{GridSearchCV(model, params, cv=5)} & Tries every combination in \texttt{params} with 5-fold cross-validation\\
+\texttt{grid.fit(X, y)} & Runs the grid search\\
+\texttt{grid.best\_params\_} & The best combination of hyperparameters\\
+\texttt{grid.best\_estimator\_} & The tree trained with the best combination\\
+\texttt{plot\_tree(model, max\_depth, feature\_names, class\_names, filled)} & Draws the tree (\texttt{max\_depth} limits the levels drawn)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w05_decision_tree.py}{w05\_decision\_tree.py}
+
+\labsec{Output}
+\pyout{w05_decision_tree_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.7\linewidth]{code/w05_tree.png}
+\end{center}
+
+\labsec{Result}
+The default tree grew to depth 7 with training accuracy 1.0 but testing
+accuracy 0.912 (overfitting). Grid search chose Gini, maximum depth 4
+and minimum samples split 2. The tuned tree has training accuracy 0.987
+and testing accuracy 0.939. Its root question is
+``worst radius $\le$ 16.795''.
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item What is a decision tree? Name its parts.
+  \item Define the Gini index and entropy.
+  \item What is information gain?
+  \item What is overfitting? How does it occur in a decision tree?
+  \item What is parameter tuning? Name three hyperparameters of a tree.
+  \item What is k-fold cross-validation?
+\end{enumerate}

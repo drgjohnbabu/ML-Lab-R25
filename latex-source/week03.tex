@@ -1,0 +1,104 @@
+% ============================================================
+% Week 3 : Multiple Linear Regression
+% ============================================================
+\startweek{3}{Multiple Linear Regression}
+
+\labsec{Aim}
+To implement multiple linear regression using scikit-learn to predict
+house prices from the California Housing Prices data set.
+
+\labsec{Theory}
+\begin{itemize}
+  \item Multiple linear regression predicts a numeric target $y$ from
+        two or more features, $x_1$ to $x_d$:
+        \[ \hat{y} = b_0 + b_1x_1 + b_2x_2 + \cdots + b_dx_d \]
+  \item $d$ is the number of features, $b_0$ the intercept and $b_j$
+        the \emph{coefficient} of feature $x_j$.
+  \item $b_j$ is the change in $\hat{y}$ when $x_j$ increases by 1 and
+        all other features are unchanged.
+  \item The coefficients are found by the least-squares method, which
+        minimises $\sum(y_i-\hat{y}_i)^2$.
+  \item In matrix form, $\mathbf{b} = (X^{T}X)^{-1}X^{T}\mathbf{y}$, where
+        $X$ is the $n \times (d+1)$ feature matrix with a first column of
+        1s and $\mathbf{y}$ is the target vector.
+  \item \textbf{Root mean squared error:} $\text{RMSE} = \sqrt{\text{MSE}}$,
+        the typical prediction error in the unit of the target.
+  \item \textbf{Multicollinearity:} when two features are strongly
+        related (e.g.\ total rooms and households), their individual
+        coefficients become unreliable, although predictions may still
+        be good.
+\end{itemize}
+
+\topic{Data set: California Housing Prices}
+\begin{itemize}
+  \item Source: Kaggle, \emph{California Housing Prices} (1990 census).
+  \item 20\,640 rows; each row is one district of California.
+  \item 207 values of \texttt{total\_bedrooms} are missing; these rows
+        are removed.
+  \item \texttt{ocean\_proximity} is text; it is dropped, because a model
+        needs numbers.
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{@{}l L{9.6cm}@{}}
+\toprule
+\textbf{Column} & \textbf{Meaning}\\
+\midrule
+\texttt{longitude}, \texttt{latitude} & Location of the district\\
+\texttt{housing\_median\_age} & Median age of the houses (years)\\
+\texttt{total\_rooms}, \texttt{total\_bedrooms} & Totals in the district\\
+\texttt{population}, \texttt{households} & People and households in the district\\
+\texttt{median\_income} & Median income (in tens of thousands of dollars)\\
+\texttt{median\_house\_value} & \textbf{Target:} median house value (dollars, capped at 500\,001)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{pd.read\_csv(file or URL)} & Reads a CSV file (from disk or the internet) into a table\\
+\texttt{data.dropna()} & Removes rows that have missing values\\
+\texttt{data.drop(columns=...)} & Removes the named column(s)\\
+\texttt{pd.Series(values, index)} & Labelled list; used to show each coefficient with its feature name\\
+\texttt{mean\_squared\_error(...) ** 0.5} & Square root of MSE, i.e.\ RMSE\\
+\texttt{plt.scatter(..., s, alpha)} & Points of size \texttt{s} and transparency \texttt{alpha}\\
+\texttt{train\_test\_split(X, y, test\_size, random\_state)} & Splits the rows into training and testing sets\\
+\texttt{LinearRegression(), fit(), predict()} & Create, train and use the regression model\\
+\texttt{r2\_score(y, y\_pred)} & Coefficient of determination ($R^2$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w03_multiple_regression.py}{w03\_multiple\_regression.py}
+
+\labsec{Output}
+\pyout{w03_multiple_regression_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{code/w03_actual_vs_pred.png}
+\end{center}
+
+\labsec{Result}
+The model learned an intercept and eight coefficients. On the testing
+data, RMSE = 70\,156 dollars and $R^2 = 0.64$. Each increase of
+\$10\,000 in median income raises the predicted price by about
+\$40\,293. Prices are capped at \$500\,000 (vertical band in the plot).
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item What is multiple linear regression?
+  \item What does a coefficient $b_j$ represent?
+  \item What is the difference between MSE and RMSE?
+  \item Why must missing values be removed or filled before training?
+  \item Why must text columns be converted to numbers before training?
+  \item What is multicollinearity?
+\end{enumerate}

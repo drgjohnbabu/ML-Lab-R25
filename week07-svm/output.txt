@@ -1,0 +1,6 @@
+Part 1 - linear SVM: test accuracy 1.0
+Support vectors: 3
+
+Part 2 - two rings: test accuracy
+Linear kernel    : 0.433
+Polynomial kernel: 1.0

@@ -1,0 +1,3 @@
+Slope     : 0.413
+Intercept : -0.357
+Mean absolute error: 0.168 cm

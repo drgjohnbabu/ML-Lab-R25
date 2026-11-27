@@ -1,0 +1,108 @@
+% ============================================================
+% Week 8 : Naive Bayes Classifier
+% ============================================================
+\startweek{8}{Na\"ive Bayes Classifier}
+
+\labsec{Aim}
+To implement the Na\"ive Bayes classifier using scikit-learn and to
+classify iris flowers into their species.
+
+\labsec{Theory}
+\begin{itemize}
+  \item Na\"ive Bayes is a probabilistic classification algorithm based
+        on \textbf{Bayes' theorem}:
+        \[
+          P(C \mid \mathbf{x}) =
+          \frac{P(\mathbf{x} \mid C)\,P(C)}{P(\mathbf{x})}
+        \]
+  \item $P(C \mid \mathbf{x})$ -- \emph{posterior}: probability of class
+        $C$ given the features $\mathbf{x}$.
+  \item $P(\mathbf{x} \mid C)$ -- \emph{likelihood}: probability of the
+        features in class $C$.
+  \item $P(C)$ -- \emph{prior}: fraction of training examples in class $C$.
+  \item $P(\mathbf{x})$ -- \emph{evidence}: the same for all classes, so
+        it does not affect the decision.
+  \item \textbf{Na\"ive assumption:} the features are independent within
+        each class, so
+        $P(\mathbf{x} \mid C) = P(x_1 \mid C)\,P(x_2 \mid C) \cdots P(x_d \mid C)$,
+        where $d$ is the number of features.
+  \item \textbf{Prediction:} the class with the largest
+        $P(C)\prod_{j=1}^{d}P(x_j \mid C)$.
+\end{itemize}
+
+\topic{Types of Na\"ive Bayes}
+\begin{center}
+\small
+\begin{tabular}{@{}l L{7.4cm} l@{}}
+\toprule
+\textbf{Type} & \textbf{Features} & \textbf{scikit-learn}\\
+\midrule
+Gaussian & Continuous measurements (length, weight) & \texttt{GaussianNB}\\
+Multinomial & Counts, e.g.\ word counts in a document & \texttt{MultinomialNB}\\
+Bernoulli & Binary, e.g.\ word present or absent & \texttt{BernoulliNB}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Laplace smoothing:} in Multinomial and Bernoulli
+        Na\"ive Bayes, 1 is added to every count so that a value not
+        seen in training does not give a zero probability.
+  \item Na\"ive Bayes is fast, needs little training data and works well
+        for text classification (e.g.\ spam filtering). Its limitation:
+        features are rarely fully independent.
+\end{itemize}
+
+\topic{Data set: Iris}
+\begin{itemize}
+  \item Built into scikit-learn (also on UCI): 150 flowers, 50 of each
+        species -- setosa, versicolor, virginica.
+  \item 4 features in cm: sepal length and width, petal length and width.
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{load\_iris(as\_frame=True)} & Loads the Iris data set as a table\\
+\texttt{train\_test\_split(..., stratify=y)} & Splits the data, keeping the class proportions equal\\
+\texttt{GaussianNB()} & Creates a Na\"ive Bayes classifier for continuous features\\
+\texttt{model.fit(X, y)} & Learns the priors and the mean and variance of each feature in each class\\
+\texttt{model.class\_prior\_}, \texttt{model.theta\_} & The learnt priors $P(C)$ and the mean of each feature in each class\\
+\texttt{model.predict(X)}, \texttt{model.predict\_proba(X)} & Predicted class; posterior probability of each class\\
+\texttt{accuracy\_score(y, y\_pred)} & Fraction of correct predictions\\
+\texttt{pd.DataFrame(values, columns)} & Table with named columns (\texttt{.index} sets the row names)\\
+\texttt{ConfusionMatrixDisplay} & Its \texttt{from\_predictions(y\_test, y\_pred)} draws the confusion matrix\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w08_naive_bayes.py}{w08\_naive\_bayes.py}
+
+\labsec{Output}
+\pyout{w08_naive_bayes_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.36\linewidth]{code/w08_confusion.png}
+\end{center}
+
+\labsec{Result}
+The classifier learnt equal priors (1/3 for each species) and the mean
+of each feature in each class; petal length and width increase from
+setosa to virginica. It classified 29 of the 30 test flowers correctly
+(accuracy 0.967); one versicolor was predicted as virginica.
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item State Bayes' theorem and name its terms.
+  \item Why is Na\"ive Bayes called ``na\"ive''?
+  \item What are the prior and the posterior probability?
+  \item What are the advantages and limitations of Na\"ive Bayes?
+  \item Name three types of Na\"ive Bayes classifiers and where each is used.
+  \item What is Laplace smoothing?
+\end{enumerate}

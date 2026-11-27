@@ -1,0 +1,31 @@
+% ============================================================
+% Index page: experiments with page numbers (filled automatically
+% from the \label{week:n} placed by \startweek)
+% ============================================================
+\clearpage
+\markboth{Index}{Index}
+\begin{center}
+  {\color{accent}\LARGE\bfseries INDEX}\par\vspace{4pt}
+  {\color{accent}\rule{0.25\textwidth}{1.2pt}}
+\end{center}
+\vspace{10pt}
+
+% one row per week: \idx{week no}{name of the experiment}
+\newcommand{\idx}[2]{#1 & #2 & \pageref*{week:#1} \\ \midrule}
+
+{\renewcommand{\arraystretch}{2.4}
+\begin{tabular}{@{}c L{12.6cm} c@{}}
+\toprule
+\textbf{Week} & \textbf{Name of the Experiment} & \textbf{Page No.} \\ \midrule
+\idx{0}{The Machine Learning Workflow}
+\idx{1}{Central Tendency and Dispersion}
+\idx{2}{Simple Linear Regression}
+\idx{3}{Multiple Linear Regression}
+\idx{4}{Logistic Regression}
+\idx{5}{Decision Tree and Parameter Tuning}
+\idx{6}{K-Nearest Neighbours (KNN)}
+\idx{7}{Support Vector Machine and the Kernel Trick}
+\idx{8}{Na\"ive Bayes Classifier}
+\idx{9}{K-Means Clustering}
+\idx{10}{Performance Analysis of Classifiers}
+\end{tabular}}

@@ -1,0 +1,104 @@
+% ============================================================
+% Week 2 : Simple Linear Regression
+% ============================================================
+\startweek{2}{Simple Linear Regression}
+
+\labsec{Aim}
+To write a Python program to implement simple linear regression using
+the least-squares method and scikit-learn.
+
+\labsec{Theory}
+\begin{itemize}
+  \item Simple linear regression predicts a numeric target $y$ from a
+        single feature $x$ using a straight line:
+        \[ \hat{y} = b_0 + b_1 x \]
+  \item $\hat{y}$ is the predicted value.
+  \item $b_0$ is the \emph{intercept}: the value of $\hat{y}$ when $x = 0$.
+  \item $b_1$ is the \emph{slope}: the change in $\hat{y}$ when $x$
+        increases by 1.
+\end{itemize}
+
+\topic{Least-squares method}
+\begin{itemize}
+  \item The \emph{residual} $e_i = y_i - \hat{y}_i$ is the difference
+        between the actual and the predicted value.
+  \item The best line has the smallest sum of squared residuals.
+  \item Its slope and intercept are:
+        \[
+          b_1 = \frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}
+                     {\sum_{i=1}^{n}(x_i-\bar{x})^2},
+          \qquad
+          b_0 = \bar{y} - b_1\bar{x}
+        \]
+        where $\bar{x}$ and $\bar{y}$ are the means of $x$ and $y$.
+\end{itemize}
+
+\topic{Evaluation measures}
+\begin{itemize}
+  \item \textbf{Mean squared error:}
+        $\displaystyle \text{MSE} = \frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2$,
+        the average squared error. Lower is better.
+  \item \textbf{Coefficient of determination:}
+        $\displaystyle R^2 = 1 - \frac{\sum(y_i-\hat{y}_i)^2}{\sum(y_i-\bar{y})^2}$,
+        the fraction of the variation in $y$ explained by the line.
+  \item $R^2 = 1$ is a perfect fit; $R^2 = 0$ means the line is no
+        better than predicting the mean $\bar{y}$.
+\end{itemize}
+
+\topic{Data set: Diabetes}
+\begin{itemize}
+  \item Built into scikit-learn: 442 patients, 10 features (age, sex,
+        body mass index, blood pressure and six blood measurements).
+  \item Target: a measure of disease progression one year later.
+  \item Here only one feature, body mass index (BMI), is used.
+  \item \texttt{X = data[["bmi"]]} (double brackets) keeps the feature
+        as a 2-D table, as scikit-learn requires.
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}
+\topic{Functions used}
+\begin{center}
+\small
+\begin{tabular}{@{}L{6.6cm} L{9.4cm}@{}}
+\toprule
+\textbf{Function} & \textbf{Purpose}\\
+\midrule
+\texttt{load\_diabetes(as\_frame=True, scaled=False)} & Loads the diabetes data set in its original units\\
+\texttt{mean\_squared\_error(y, y\_pred)} & Mean squared error (MSE)\\
+\texttt{r2\_score(y, y\_pred)} & Coefficient of determination ($R^2$)\\
+\texttt{column.mean(), column.sum()} & Mean and sum of a Pandas column (used in the formula check)\\
+\texttt{train\_test\_split(X, y, test\_size, random\_state)} & Splits the rows into training and testing sets\\
+\texttt{LinearRegression(), fit(), predict()} & Create, train and use the linear regression model\\
+\texttt{model.coef\_, model.intercept\_} & The learnt slope and intercept\\
+\texttt{plt.scatter(), plt.plot()} & Draw the data points and the regression line\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{minipage}
+
+\labsec{Program}
+\pyfile{w02_linear_regression.py}{w02\_linear\_regression.py}
+
+\labsec{Output}
+\pyout{w02_linear_regression_out.txt}{}
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{code/w02_regression.png}
+\end{center}
+
+\labsec{Result}
+scikit-learn and the least-squares formulas gave the same line,
+$\hat{y} = -131.87 + 10.76 \times \text{BMI}$. On the testing data,
+MSE = 4061.8 and $R^2 = 0.233$: BMI alone explains about 23\% of the
+variation in disease progression.
+
+\labsec{Viva Questions}
+\begin{enumerate}
+  \item What is simple linear regression?
+  \item What do the slope and the intercept of the regression line represent?
+  \item What is a residual?
+  \item What is the least-squares method?
+  \item Define mean squared error (MSE) and the coefficient of determination ($R^2$).
+  \item What is the difference between simple and multiple linear regression?
+\end{enumerate}

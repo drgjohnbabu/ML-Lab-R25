@@ -1,0 +1,5 @@
+Slope b1    : 10.76
+Intercept b0: -131.87
+Formula     : b1 = 10.76   b0 = -131.87
+MSE: 4061.8
+R2 : 0.233

@@ -1,0 +1,180 @@
+% ============================================================
+% mllab.sty  --  House style for the ML Laboratory Manual (R25)
+% Anurag Engineering College, Dept. of CSE (AI&ML)
+% One file controls fonts, page style and the colour scheme
+% for Python code, so all 10 experiments look identical.
+% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mllab}[2026/11/27 ML Lab manual style]
+
+% ---------- Fonts and core packages --------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}            % Latin Modern (incl. bold mono)
+\RequirePackage{textcomp}           % straight quotes in code
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage[a4paper,margin=2.2cm,headheight=15pt]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{booktabs}
+\RequirePackage{fancyhdr}
+\RequirePackage{listings}
+\RequirePackage{embedfile}          % attach the real .py files to the PDF
+\RequirePackage{graphicx}           % figures produced by the programs
+\RequirePackage{array}              % column widths in tables
+\RequirePackage{enumitem}           % compact lists
+\RequirePackage[most]{tcolorbox}    % Key-idea and Caution boxes
+\usetikzlibrary{arrows.meta}      % arrow tips on the cover page
+\RequirePackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+
+% ---------- Palette ------------------------------------------
+% Chosen to stay readable when the manual is photocopied in
+% black and white: keywords are also BOLD, comments also ITALIC.
+\definecolor{accent}{HTML}{1F4E79}     % headings, links, rules
+\definecolor{codebg}{HTML}{F7F9FC}     % code background
+\definecolor{coderule}{HTML}{1F4E79}   % left bar of code box
+\definecolor{kw}{HTML}{0033B3}         % def, if, for, return ...
+\definecolor{builtin}{HTML}{8A2BE2}    % print, len, sum, range ...
+\definecolor{libname}{HTML}{00796B}    % math, statistics, np, pd ...
+\definecolor{str}{HTML}{067D17}        % "strings"
+\definecolor{cmt}{HTML}{8C6D1F}        % # comments
+\definecolor{lineno}{HTML}{6B7785}     % line numbers
+\definecolor{outbg}{HTML}{FFFBEA}      % program output background
+\definecolor{outrule}{HTML}{C9A227}    % program output left bar
+
+% ---------- Python language definition -----------------------
+\lstdefinelanguage{PythonLab}{
+  morekeywords={def,return,if,elif,else,for,while,in,not,and,or,
+                import,from,as,class,try,except,finally,with,
+                lambda,pass,break,continue,True,False,None,is,
+                yield,raise,global,assert},
+  morekeywords=[2]{print,len,sum,max,min,range,sorted,round,abs,
+                   list,dict,set,tuple,int,float,str,zip,
+                   enumerate,map,type,isinstance,open},
+  morekeywords=[3]{math,statistics,np,numpy,pd,pandas,plt,
+                   matplotlib,pyplot,sklearn,sns,seaborn},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",            % "..." and """docstrings"""
+  morestring=[b]',
+}
+
+% ---------- Program listing style ----------------------------
+\lstdefinestyle{pycode}{
+  language=PythonLab,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{kw}\bfseries,
+  keywordstyle=[2]\color{builtin},
+  keywordstyle=[3]\color{libname}\bfseries,
+  stringstyle=\color{str},
+  commentstyle=\color{cmt}\itshape,
+  backgroundcolor=\color{codebg},
+  frame=leftline, framerule=3pt, rulecolor=\color{coderule},
+  framesep=4pt, xleftmargin=32pt, framexleftmargin=26pt,
+  numbers=left, numberstyle=\scriptsize\color{lineno}, numbersep=9pt,
+  tabsize=4, showstringspaces=false,
+  columns=fullflexible, keepspaces=true,  % indentation printed exactly
+  upquote=true,
+  breaklines=true, breakatwhitespace=true,
+  postbreak=\mbox{\textcolor{lineno}{$\hookrightarrow$}\space},
+  aboveskip=10pt, belowskip=10pt,
+  captionpos=t,
+}
+
+% ---------- Program output style -----------------------------
+\lstdefinestyle{pyoutput}{
+  language={},
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{outbg},
+  frame=leftline, framerule=3pt, rulecolor=\color{outrule},
+  framesep=8pt, xleftmargin=30pt, framexleftmargin=6pt,
+  numbers=none, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, aboveskip=10pt, belowskip=10pt,
+  captionpos=t,
+}
+
+\renewcommand{\lstlistingname}{Program}
+% ---------- Experiment numbering -----------------------------
+% Week counter drives the page header; programs carry no numbers
+\newcounter{week}
+\AtBeginDocument{\renewcommand{\thelstlisting}{\theweek.\arabic{lstlisting}}}
+\renewcommand{\thefigure}{\theweek.\arabic{figure}}
+\renewcommand{\thetable}{\theweek.\arabic{table}}
+% \startweek{0}{Python Primer for ML}  -> new page, header text, counters
+\newcommand{\startweek}[2]{%
+  \clearpage\setcounter{week}{#1}%
+  \setcounter{lstlisting}{0}\setcounter{figure}{0}\setcounter{table}{0}%
+  \markboth{Week #1}{Week #1}%
+  \section*{\color{accent}\Large Week #1 \;|\; #2}%
+  \label{week:#1}%
+  \addcontentsline{toc}{section}{Week #1: #2}}
+
+% ---------- Section heading inside an experiment -------------
+\newcommand{\labsec}[1]{\par\vspace{12pt}\pagebreak[2]\noindent
+  {\color{accent}\large\bfseries #1}\par\nopagebreak[4]\vspace{4pt}%
+  \nopagebreak[4]}
+\newcommand{\labsubsec}[1]{\subsubsection*{\color{accent}#1}}
+\setlist{itemsep=1pt,parsep=0pt,topsep=3pt}
+% block paragraphs: no first-line indent, a little space between paragraphs
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+% ragged-right paragraph column for tables with wrapped text
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---------- Boxes --------------------------------------------
+\newtcolorbox{keyidea}[1][Key idea]{colback=accent!5,colframe=accent,
+  fonttitle=\bfseries,title=#1,boxrule=0.6pt,arc=2pt,breakable}
+\newtcolorbox{caution}[1][Caution]{colback=red!3,colframe=red!60!black,
+  fonttitle=\bfseries,title=#1,boxrule=0.6pt,arc=2pt,breakable}
+\newtcolorbox{studentbox}[1][To be filled by the student]{colback=white,
+  colframe=lineno,fonttitle=\bfseries\color{black},coltitle=black,
+  colbacktitle=lineno!15,title=#1,boxrule=0.6pt,arc=2pt}
+
+
+
+% ---------- Short code snippet (no line numbers) -------------
+\lstdefinestyle{pysnip}{style=pycode, numbers=none,
+  xleftmargin=14pt, framexleftmargin=8pt, framesep=6pt,
+  aboveskip=6pt, belowskip=8pt}
+\lstnewenvironment{snippet}{\lstset{style=pysnip}}{}
+
+% ---------- Workflow step label ------------------------------
+% \step{3}{Split the data}
+\newcommand{\step}[2]{\par\vspace{6pt}\pagebreak[2]\noindent
+  {\color{accent}\bfseries Step #1\enspace\textbar\enspace #2}%
+  \par\nopagebreak[4]\vspace{1pt}\nopagebreak[4]}
+
+% \topic{Measures of dispersion}  -> same look, without "Step n"
+\newcommand{\topic}[1]{\par\vspace{6pt}\pagebreak[2]\noindent
+  {\color{accent}\bfseries #1}\par\nopagebreak[4]\vspace{1pt}\nopagebreak[4]}
+
+% ---------- Attach a data file to the PDF --------------------
+\newcommand{\datafile}[1]{\embedfile[filespec={#1},ucfilespec={#1},
+  mimetype=text/csv]{\codedir #1}}
+
+% ---------- Page style ---------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{accent}Machine Learning Laboratory (2505407) \,|\, R25}
+\fancyhead[R]{\small\color{accent}\leftmark}
+\fancyfoot[L]{\small Dept.\ of CSE (AI\&ML), Anurag Engineering College}
+\fancyfoot[R]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- Convenience commands -----------------------------
+\newcommand{\codedir}{code/}       % folder holding all .py files
+% \pyfile{file.py}{Caption}  -> prints the ACTUAL file that was run
+% The same file is also ATTACHED to the PDF, because copying code
+% out of any PDF loses indentation. Students open the Attachments
+% panel (paper-clip icon) and save the exact, runnable file.
+\newcommand{\pyfile}[2]{%
+  \embedfile[filespec={#1},ucfilespec={#1},
+             mimetype=text/x-python]{\codedir #1}%
+  \lstinputlisting[style=pycode,title={\textbf{#2}}]{\codedir #1}\par\medskip}
+% \pyout{file.txt}{Caption}  -> prints the ACTUAL captured output
+\newcommand{\pyout}[2]{\if\relax\detokenize{#2}\relax
+    \lstinputlisting[style=pyoutput]{\codedir #1}%
+  \else
+    \lstinputlisting[style=pyoutput,title={\textbf{#2}}]{\codedir #1}%
+  \fi}
+
+\endinput

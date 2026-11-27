@@ -1,0 +1,11 @@
+Mean   : 5
+Median : 4.5
+Mode   : 4
+Population variance: 4
+Sample variance    : 4.571
+Population std dev : 2.0
+Sample std dev     : 2.138
+
+With outlier -> mean: 15.56  median: 5
+
+Iris petal length -> mean: 3.76  median: 4.35  std dev: 1.77

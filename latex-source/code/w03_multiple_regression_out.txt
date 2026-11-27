@@ -1,0 +1,12 @@
+Intercept: -3569675
+longitude            -42546.71
+latitude             -42336.04
+housing_median_age     1155.10
+total_rooms              -8.44
+total_bedrooms          115.83
+population              -36.76
+households               41.64
+median_income         40293.28
+
+RMSE: 70156 dollars
+R2  : 0.64
